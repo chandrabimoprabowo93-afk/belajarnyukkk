@@ -1,0 +1,296 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>belajarnyukkk — Platform Belajar & Bank Soal AI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- PDF.js untuk membaca file PDF langsung di browser -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <!-- Tesseract.js untuk membaca teks dari gambar PNG/JPG secara offline jika API Key belum dipasang -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animasi 3D Flip Card untuk Flashcards */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 { transform: rotateY(180deg); }
+
+        /* Hide scrollbar untuk horizontal mode bar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Equalizer Breakbeat */
+        @keyframes eqBounce {
+            0%, 100% { height: 4px; }
+            50% { height: 13px; }
+        }
+        .eq-bar { animation: eqBounce 0.45s ease-in-out infinite; }
+        .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body class="bg-[#F4F6F8] text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col font-sans antialiased pb-12">
+
+    <!-- TOP HEADER (GAYA BELAJARNYUKKK) -->
+    <header class="sticky top-0 z-30 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+            <!-- Logo & Nama Aplikasi -->
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-display font-extrabold text-lg shadow-sm shrink-0">
+                    b
+                </div>
+                <div class="flex items-center gap-2 min-w-0">
+                    <h1 class="font-display font-extrabold text-lg tracking-tight text-slate-900 dark:text-white truncate">belajarnyukkk</h1>
+                    <span class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-bold text-slate-500 dark:text-slate-400">AI PRO</span>
+                </div>
+            </div>
+
+            <!-- Kontrol Kanan: Mapel Aktif, Breakbeat, Input Materi, & API -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- Tombol Input / Buat Materi Baru -->
+                <button onclick="switchMode('input')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-xs transition">
+                    <span>📚</span>
+                    <span id="headerSubjectLabel" class="max-w-[90px] sm:max-w-[140px] truncate">Pilih Materi</span>
+                    <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+                </button>
+
+                <!-- Tombol Musik Breakbeat -->
+                <button onclick="toggleBreakbeat()" id="musicToggleBtn" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-1.5" title="Musik Breakbeat Belajar">
+                    <i data-lucide="headphones" id="musicIcon" class="w-4 h-4 text-emerald-600"></i>
+                    <div id="musicVisualizer" class="hidden items-end gap-0.5 h-3.5">
+                        <span class="w-0.5 bg-emerald-500 rounded-full eq-bar"></span>
+                        <span class="w-0.5 bg-teal-500 rounded-full eq-bar"></span>
+                        <span class="w-0.5 bg-emerald-500 rounded-full eq-bar"></span>
+                    </div>
+                </button>
+
+                <!-- Dark Mode -->
+                <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Ganti Tema">
+                    <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+
+                <!-- Tombol Pengaturan / API Key -->
+                <button onclick="openSettingsModal()" id="apiStatusAvatar" class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shadow-xs hover:opacity-90 transition" title="Pengaturan Gemini API Key">
+                    AI
+                </button>
+            </div>
+        </div>
+
+        <!-- HORIZONTAL MODE BAR (BANK SOAL, DRILL, SLIDE MATERI, KISI-KISI, FLASHCARD 3D, TIMER) -->
+        <div class="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800/80">
+            <div class="max-w-4xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3 overflow-x-auto no-scrollbar">
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="switchMode('bank')" data-mode="bank" class="mode-tab active px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
+                        <span>Bank Soal</span>
+                    </button>
+                    <button onclick="switchMode('drill')" data-mode="drill" class="mode-tab px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
+                        <span>⚡ Drill & Akurasi</span>
+                    </button>
+                    <button onclick="switchMode('slides')" data-mode="slides" class="mode-tab px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
+                        <span>🎥 Slide Materi</span>
+                    </button>
+                    <button onclick="switchMode('kisi')" data-mode="kisi" class="mode-tab px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
+                        <span>📋 Kisi-Kisi</span>
+                    </button>
+                    <button onclick="switchMode('flashcards')" data-mode="flashcards" class="mode-tab px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
+                        <span>🎴 Flashcard 3D</span>
+                    </button>
+                </div>
+
+                <!-- Timer Ujian -->
+                <button onclick="toggleTimer()" id="timerPill" class="shrink-0 flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border border-rose-200/70 dark:border-rose-800/50 text-xs font-bold hover:bg-rose-100 transition" title="Klik untuk mulai/jeda timer ujian">
+                    <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                    <span id="timerDisplay">25:00</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 pt-5 space-y-5">
+
+        <!-- HERO BANNER HIJAU ZAMRUD (SELALU TAMPIL DI MODE BELAJAR) -->
+        <section id="heroBannerSection" class="rounded-3xl bg-gradient-to-br from-[#12805C] via-[#0E6E4E] to-[#0A573E] p-6 sm:p-7 text-white shadow-lg shadow-emerald-900/10">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span id="heroBadgeLabel" class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-[11px] font-bold uppercase tracking-wider">
+                    Selamat Datang di belajarnyukkk
+                </span>
+                <span id="heroStatsBadge" class="text-xs font-semibold text-emerald-100">
+                    Siap Belajar
+                </span>
+            </div>
+            
+            <h2 id="heroTitle" class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight mb-2">
+                Siap Mengubah Catatanmu Jadi Kuis Pintar?
+            </h2>
+            <p id="heroSubtitle" class="text-xs sm:text-sm text-emerald-50/90 leading-relaxed mb-5 max-w-2xl">
+                "Belajar bukan tentang seberapa lama kamu duduk, tapi seberapa fokus kamu memahami satu langkah kecil hari ini."
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <button id="heroPrimaryBtn" onclick="switchMode('input')" class="px-5 py-2.5 rounded-2xl bg-white text-slate-900 hover:bg-emerald-50 font-bold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition active:scale-[0.98]">
+                    <span>✨ Mulai Input Materi / File</span>
+                </button>
+                <button id="heroSecondaryBtn" onclick="switchMode('input')" class="hidden px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                    <i data-lucide="file-plus" class="w-4 h-4"></i>
+                    <span>Input File / Materi Baru</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODE 0: LAYAR AWAL MOTIVASI (SEBELUM MATERI DIINPUT)      -->
+        <!-- ========================================================= -->
+        <section id="view-welcome" class="mode-section space-y-5">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-xs text-center space-y-5">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center mx-auto">
+                    <i data-lucide="sparkles" class="w-8 h-8"></i>
+                </div>
+
+                <div class="max-w-xl mx-auto space-y-2">
+                    <span class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider">
+                        Motivasi Hari Ini
+                    </span>
+                    <blockquote id="dailyQuoteText" class="font-display font-bold text-lg sm:text-2xl text-slate-900 dark:text-white leading-snug pt-1">
+                        "Sedikit demi sedikit yang dipelajari dengan konsisten akan mengalahkan belajar semalam suntuk."
+                    </blockquote>
+                    <p id="dailyQuoteAuthor" class="text-xs font-semibold text-slate-400">
+                        — Ruang Belajar Pribadimu
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                    <button onclick="switchMode('input')" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-emerald-600/20 flex items-center gap-2 transition">
+                        <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                        <span>Upload File (PDF / PNG / TXT) Sekarang</span>
+                    </button>
+                    <button onclick="nextMotivationQuote()" class="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 transition">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <span>Ganti Kutipan</span>
+                    </button>
+                </div>
+
+                <!-- Langkah Singkat 3 Kartu -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 text-left">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+                        <p class="text-xs font-extrabold text-emerald-600 mb-1">1. Unggah Materi / Foto</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Masukkan file PDF, foto catatan PNG/JPG, atau teks bebas. Nama mata pelajaran otomatis terdeteksi.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+                        <p class="text-xs font-extrabold text-emerald-600 mb-1">2. Pilih Fokus Tinggal Klik</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Atur tipe soal (PG, PG Kompleks, Benar/Salah, Sebab-Akibat) dan fokus latihan cukup dengan sekali sentuh.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+                        <p class="text-xs font-extrabold text-emerald-600 mb-1">3. Latihan & Flashcard 3D</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Uji pemahaman dengan timer ujian, pantau akurasi per bab, dan putar musik breakbeat biar makin fokus.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Riwayat Paket Belajar Jika Pernah Membuat Sebelumnya -->
+            <div id="welcomeHistoryWrapper" class="hidden bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800">
+                <h4 class="font-display font-bold text-sm mb-3 flex items-center gap-2">
+                    <i data-lucide="history" class="w-4 h-4 text-emerald-600"></i> Lanjutkan Paket Belajar Sebelumnya
+                </h4>
+                <div id="welcomeHistoryList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODE 1: BANK SOAL (DENGAN FILTER & GRID NOMOR)            -->
+        <!-- ========================================================= -->
+        <!-- MODE 1: BANK SOAL (DEFAULT - DENGAN FILTER & GRID NOMOR)  -->
+        <!-- ========================================================= -->
+        <section id="view-bank" class="mode-section space-y-4">
+            
+            <!-- Kotak Filter Materi & Skor Benar/Salah -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3.5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Filter Materi:</span>
+                    <select id="topicFilterSelect" onchange="applyTopicFilter()" class="flex-1 sm:max-w-md px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <option value="ALL">Semua Soal (6)</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <span class="px-3 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60 text-xs font-bold">
+                        Benar: <span id="countCorrect">0</span>
+                    </span>
+                    <span class="px-3 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60 text-xs font-bold">
+                        Salah: <span id="countWrong">0</span>
+                    </span>
+                    <button onclick="resetQuestionProgress()" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold transition">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Nomor Soal (1, 2, 3, 4...) -->
+            <div id="questionNumberGrid" class="flex items-center gap-2 overflow-x-auto py-1 no-scrollbar">
+                <!-- Diisi via JS -->
+            </div>
+
+            <!-- Kartu Soal Utama -->
+            <div id="questionCardBox" class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                <!-- Badge Bab & Tipe Soal -->
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span id="qTopicBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-extrabold uppercase tracking-wide">
+                        STRUKTUR SEL (PG • No. 1)
+                    </span>
+                    <span id="qDifficultyPill" class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 text-[11px] font-bold">
+                        Pilihan Ganda • Level Sedang
+                    </span>
+                </div>
+
+                <!-- Teks Pertanyaan -->
+                <h3 id="qText" class="font-display font-bold text-base sm:text-xl text-slate-900 dark:text-white leading-relaxed mb-5">
+                    Memuat soal...
+                </h3>
+
+                <!-- Pilihan Jawaban -->
+                <div id="qOptionsContainer" class="space-y-2.5">
+                    <!-- Diisi via JS -->
+                </div>
+
+                <!-- Kotak Pembahasan -->
+                <div id="qExplanationBox" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 text-sm">
+                    <p id="qExplanationStatus" class="font-bold mb-1"></p>
+                    <p id="qExplanationText" class="text-slate-700 dark:text-slate-300 text-xs sm:text-sm leading-relaxed"></p>
+                </div>
+
+                <!-- Navigasi Prev / Next Soal -->
+                <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                    <button onclick="prevQuestion()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i> Sebelumnya
+                    </button>
+                    <span id="qFooterCounter" class="text-xs font-semibold text-slate-400">1 / 6</span>
+                    <button onclick="nextQuestion()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+                        Selanjutnya <i data-luc
