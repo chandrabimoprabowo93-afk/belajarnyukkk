@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id" class="light">
 <head>
@@ -1718,4 +1717,106 @@ Materi:\n\n${rawText.substring(0, 14000)}`;
         function toggleBreakbeat() {
             const vis = document.getElementById('musicVisualizer');
             const icon = document.getElementById('musicIcon');
-            if (!isPlay
+            if (!isPlayingMusic) {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                isPlayingMusic = true;
+                vis.classList.remove('hidden');
+                vis.classList.add('flex');
+                icon.classList.add('hidden');
+                beatStep = 0;
+                const stepMs = (60 / 132 / 4) * 1000;
+                beatTimer = setInterval(() => {
+                    playBeatStep(beatStep);
+                    beatStep = (beatStep + 1) % 16;
+                }, stepMs);
+                showToast('Musik Breakbeat ON');
+            } else {
+                isPlayingMusic = false;
+                clearInterval(beatTimer);
+                vis.classList.add('hidden');
+                vis.classList.remove('flex');
+                icon.classList.remove('hidden');
+                showToast('Musik Breakbeat OFF');
+            }
+        }
+
+        function playBeatStep(step) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            if ([0, 6, 10].includes(step)) {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(140, now);
+                osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+                gain.gain.setValueAtTime(0.32, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.17);
+            }
+            if ([4, 12].includes(step)) {
+                const bufferSize = audioCtx.sampleRate * 0.14;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'highpass';
+                filter.frequency.value = 950;
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                noise.start(now);
+            }
+            if (step % 2 === 0) {
+                const bufferSize = audioCtx.sampleRate * 0.04;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+                const hat = audioCtx.createBufferSource();
+                hat.buffer = buffer;
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'highpass';
+                filter.frequency.value = 6500;
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0.06, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+                hat.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                hat.start(now);
+            }
+            if (step === 0 || step === 8) {
+                const freqs = step === 0 ? [220, 261.63, 329.63] : [174.61, 220, 261.63];
+                freqs.forEach(f => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(f, now);
+                    gain.gain.setValueAtTime(0.03, now);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.7);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.75);
+                });
+            }
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = msg;
+            t.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 2800);
+        }
+    </script>
+</body>
+</html>
+```
