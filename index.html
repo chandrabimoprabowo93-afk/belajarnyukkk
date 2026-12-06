@@ -1,21 +1,16 @@
-```html
+
 <!DOCTYPE html>
 <html lang="id" class="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>belajarnyukkk — Platform Belajar & Bank Soal AI</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- PDF.js untuk membaca file PDF langsung di browser -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <!-- Tesseract.js untuk membaca teks dari gambar PNG/JPG secara offline jika API Key belum dipasang -->
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     
     <script>
@@ -33,7 +28,6 @@
     </script>
 
     <style>
-        /* Animasi 3D Flip Card untuk Flashcards */
         .perspective-1000 { perspective: 1000px; }
         .transform-style-3d { transform-style: preserve-3d; }
         .backface-hidden {
@@ -41,12 +35,9 @@
             -webkit-backface-visibility: hidden;
         }
         .rotate-y-180 { transform: rotateY(180deg); }
-
-        /* Hide scrollbar untuk horizontal mode bar */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* Equalizer Breakbeat */
         @keyframes eqBounce {
             0%, 100% { height: 4px; }
             50% { height: 13px; }
@@ -58,10 +49,9 @@
 </head>
 <body class="bg-[#F4F6F8] text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col font-sans antialiased pb-12">
 
-    <!-- TOP HEADER (GAYA BELAJARNYUKKK) -->
+    <!-- TOP HEADER -->
     <header class="sticky top-0 z-30 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800">
         <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-            <!-- Logo & Nama Aplikasi -->
             <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-display font-extrabold text-lg shadow-sm shrink-0">
                     b
@@ -72,17 +62,14 @@
                 </div>
             </div>
 
-            <!-- Kontrol Kanan: Mapel Aktif, Breakbeat, Input Materi, & API -->
             <div class="flex items-center gap-1.5 sm:gap-2">
-                <!-- Tombol Input / Buat Materi Baru -->
-                <button onclick="switchMode('input')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-xs transition">
+                <button type="button" onclick="switchMode('input')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-xs transition">
                     <span>📚</span>
                     <span id="headerSubjectLabel" class="max-w-[90px] sm:max-w-[140px] truncate">Pilih Materi</span>
                     <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
                 </button>
 
-                <!-- Tombol Musik Breakbeat -->
-                <button onclick="toggleBreakbeat()" id="musicToggleBtn" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-1.5" title="Musik Breakbeat Belajar">
+                <button type="button" onclick="toggleBreakbeat()" id="musicToggleBtn" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-1.5" title="Musik Breakbeat Belajar">
                     <i data-lucide="headphones" id="musicIcon" class="w-4 h-4 text-emerald-600"></i>
                     <div id="musicVisualizer" class="hidden items-end gap-0.5 h-3.5">
                         <span class="w-0.5 bg-emerald-500 rounded-full eq-bar"></span>
@@ -91,42 +78,39 @@
                     </div>
                 </button>
 
-                <!-- Dark Mode -->
-                <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Ganti Tema">
+                <button type="button" onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Ganti Tema">
                     <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
                     <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
                 </button>
 
-                <!-- Tombol Pengaturan / API Key -->
-                <button onclick="openSettingsModal()" id="apiStatusAvatar" class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shadow-xs hover:opacity-90 transition" title="Pengaturan Gemini API Key">
+                <button type="button" onclick="openSettingsModal()" id="apiStatusAvatar" class="w-8 h-8 rounded-xl bg-amber-500 text-white font-bold text-xs flex items-center justify-center shadow-xs hover:opacity-90 transition" title="Pengaturan Gemini API Key">
                     AI
                 </button>
             </div>
         </div>
 
-        <!-- HORIZONTAL MODE BAR (BANK SOAL, DRILL, SLIDE MATERI, KISI-KISI, FLASHCARD 3D, TIMER) -->
+        <!-- HORIZONTAL MODE BAR -->
         <div class="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800/80">
             <div class="max-w-4xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3 overflow-x-auto no-scrollbar">
                 <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="switchMode('bank')" data-mode="bank" class="mode-tab active px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
+                    <button type="button" onclick="switchMode('bank')" data-mode="bank" class="mode-tab px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
                         <span>Bank Soal</span>
                     </button>
-                    <button onclick="switchMode('drill')" data-mode="drill" class="mode-tab px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
+                    <button type="button" onclick="switchMode('drill')" data-mode="drill" class="mode-tab px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
                         <span>⚡ Drill & Akurasi</span>
                     </button>
-                    <button onclick="switchMode('slides')" data-mode="slides" class="mode-tab px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
+                    <button type="button" onclick="switchMode('slides')" data-mode="slides" class="mode-tab px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
                         <span>🎥 Slide Materi</span>
                     </button>
-                    <button onclick="switchMode('kisi')" data-mode="kisi" class="mode-tab px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
+                    <button type="button" onclick="switchMode('kisi')" data-mode="kisi" class="mode-tab px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
                         <span>📋 Kisi-Kisi</span>
                     </button>
-                    <button onclick="switchMode('flashcards')" data-mode="flashcards" class="mode-tab px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
+                    <button type="button" onclick="switchMode('flashcards')" data-mode="flashcards" class="mode-tab px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
                         <span>🎴 Flashcard 3D</span>
                     </button>
                 </div>
 
-                <!-- Timer Ujian -->
-                <button onclick="toggleTimer()" id="timerPill" class="shrink-0 flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border border-rose-200/70 dark:border-rose-800/50 text-xs font-bold hover:bg-rose-100 transition" title="Klik untuk mulai/jeda timer ujian">
+                <button type="button" onclick="toggleTimer()" id="timerPill" class="shrink-0 flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border border-rose-200/70 dark:border-rose-800/50 text-xs font-bold hover:bg-rose-100 transition" title="Klik untuk mulai/jeda timer ujian">
                     <i data-lucide="clock" class="w-3.5 h-3.5"></i>
                     <span id="timerDisplay">25:00</span>
                 </button>
@@ -137,7 +121,7 @@
     <!-- MAIN CONTENT CONTAINER -->
     <main class="flex-1 max-w-4xl w-full mx-auto px-4 pt-5 space-y-5">
 
-        <!-- HERO BANNER HIJAU ZAMRUD (SELALU TAMPIL DI MODE BELAJAR) -->
+        <!-- HERO BANNER -->
         <section id="heroBannerSection" class="rounded-3xl bg-gradient-to-br from-[#12805C] via-[#0E6E4E] to-[#0A573E] p-6 sm:p-7 text-white shadow-lg shadow-emerald-900/10">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span id="heroBadgeLabel" class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-[11px] font-bold uppercase tracking-wider">
@@ -156,19 +140,17 @@
             </p>
 
             <div class="flex flex-wrap items-center gap-3">
-                <button id="heroPrimaryBtn" onclick="switchMode('input')" class="px-5 py-2.5 rounded-2xl bg-white text-slate-900 hover:bg-emerald-50 font-bold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition active:scale-[0.98]">
+                <button type="button" id="heroPrimaryBtn" onclick="switchMode('input')" class="px-5 py-2.5 rounded-2xl bg-white text-slate-900 hover:bg-emerald-50 font-bold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition active:scale-[0.98]">
                     <span>✨ Mulai Input Materi / File</span>
                 </button>
-                <button id="heroSecondaryBtn" onclick="switchMode('input')" class="hidden px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                <button type="button" id="heroSecondaryBtn" onclick="switchMode('input')" class="hidden px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
                     <i data-lucide="file-plus" class="w-4 h-4"></i>
                     <span>Input File / Materi Baru</span>
                 </button>
             </div>
         </section>
 
-        <!-- ========================================================= -->
-        <!-- MODE 0: LAYAR AWAL MOTIVASI (SEBELUM MATERI DIINPUT)      -->
-        <!-- ========================================================= -->
+        <!-- MODE 0: LAYAR AWAL MOTIVASI -->
         <section id="view-welcome" class="mode-section space-y-5">
             <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-xs text-center space-y-5">
                 <div class="w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center mx-auto">
@@ -188,17 +170,16 @@
                 </div>
 
                 <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-                    <button onclick="switchMode('input')" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-emerald-600/20 flex items-center gap-2 transition">
+                    <button type="button" onclick="switchMode('input')" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-emerald-600/20 flex items-center gap-2 transition">
                         <i data-lucide="upload-cloud" class="w-4 h-4"></i>
                         <span>Upload File (PDF / PNG / TXT) Sekarang</span>
                     </button>
-                    <button onclick="nextMotivationQuote()" class="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 transition">
+                    <button type="button" onclick="nextMotivationQuote()" class="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 transition">
                         <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                         <span>Ganti Kutipan</span>
                     </button>
                 </div>
 
-                <!-- Langkah Singkat 3 Kartu -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 text-left">
                     <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
                         <p class="text-xs font-extrabold text-emerald-600 mb-1">1. Unggah Materi / Foto</p>
@@ -215,7 +196,6 @@
                 </div>
             </div>
 
-            <!-- Riwayat Paket Belajar Jika Pernah Membuat Sebelumnya -->
             <div id="welcomeHistoryWrapper" class="hidden bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800">
                 <h4 class="font-display font-bold text-sm mb-3 flex items-center gap-2">
                     <i data-lucide="history" class="w-4 h-4 text-emerald-600"></i> Lanjutkan Paket Belajar Sebelumnya
@@ -224,19 +204,13 @@
             </div>
         </section>
 
-        <!-- ========================================================= -->
-        <!-- MODE 1: BANK SOAL (DENGAN FILTER & GRID NOMOR)            -->
-        <!-- ========================================================= -->
-        <!-- MODE 1: BANK SOAL (DEFAULT - DENGAN FILTER & GRID NOMOR)  -->
-        <!-- ========================================================= -->
-        <section id="view-bank" class="mode-section space-y-4">
-            
-            <!-- Kotak Filter Materi & Skor Benar/Salah -->
+        <!-- MODE 1: BANK SOAL -->
+        <section id="view-bank" class="mode-section hidden space-y-4">
             <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3.5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Filter Materi:</span>
                     <select id="topicFilterSelect" onchange="applyTopicFilter()" class="flex-1 sm:max-w-md px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <option value="ALL">Semua Soal (6)</option>
+                        <option value="ALL">Semua Soal</option>
                     </select>
                 </div>
 
@@ -247,50 +221,1501 @@
                     <span class="px-3 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60 text-xs font-bold">
                         Salah: <span id="countWrong">0</span>
                     </span>
-                    <button onclick="resetQuestionProgress()" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold transition">
+                    <button type="button" onclick="resetQuestionProgress()" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold transition">
                         Reset
                     </button>
                 </div>
             </div>
 
-            <!-- Grid Nomor Soal (1, 2, 3, 4...) -->
-            <div id="questionNumberGrid" class="flex items-center gap-2 overflow-x-auto py-1 no-scrollbar">
-                <!-- Diisi via JS -->
-            </div>
+            <div id="questionNumberGrid" class="flex items-center gap-2 overflow-x-auto py-1 no-scrollbar"></div>
 
-            <!-- Kartu Soal Utama -->
             <div id="questionCardBox" class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-xs">
-                <!-- Badge Bab & Tipe Soal -->
                 <div class="flex flex-wrap items-center gap-2 mb-3">
                     <span id="qTopicBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-extrabold uppercase tracking-wide">
-                        STRUKTUR SEL (PG • No. 1)
+                        MATERI (PG • No. 1)
                     </span>
                     <span id="qDifficultyPill" class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 text-[11px] font-bold">
-                        Pilihan Ganda • Level Sedang
+                        Pilihan Ganda
                     </span>
                 </div>
 
-                <!-- Teks Pertanyaan -->
                 <h3 id="qText" class="font-display font-bold text-base sm:text-xl text-slate-900 dark:text-white leading-relaxed mb-5">
                     Memuat soal...
                 </h3>
 
-                <!-- Pilihan Jawaban -->
-                <div id="qOptionsContainer" class="space-y-2.5">
-                    <!-- Diisi via JS -->
-                </div>
+                <div id="qOptionsContainer" class="space-y-2.5"></div>
 
-                <!-- Kotak Pembahasan -->
                 <div id="qExplanationBox" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 text-sm">
                     <p id="qExplanationStatus" class="font-bold mb-1"></p>
                     <p id="qExplanationText" class="text-slate-700 dark:text-slate-300 text-xs sm:text-sm leading-relaxed"></p>
                 </div>
 
-                <!-- Navigasi Prev / Next Soal -->
                 <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                    <button onclick="prevQuestion()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+                    <button type="button" onclick="prevQuestion()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
                         <i data-lucide="chevron-left" class="w-4 h-4"></i> Sebelumnya
                     </button>
-                    <span id="qFooterCounter" class="text-xs font-semibold text-slate-400">1 / 6</span>
-                    <button onclick="nextQuestion()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
-                        Selanjutnya <i data-luc
+                    <span id="qFooterCounter" class="text-xs font-semibold text-slate-400">1 / 1</span>
+                    <button type="button" onclick="nextQuestion()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+                        Selanjutnya <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODE 2: DRILL & AKURASI -->
+        <section id="view-drill" class="mode-section hidden space-y-4">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="font-display font-extrabold text-xl">Analisis Akurasi & Drill Cepat</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Pantau penguasaan materi Anda per bab sebelum ujian.</p>
+                    </div>
+                    <button type="button" onclick="startUnansweredDrill()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-2 transition">
+                        <span>⚡ Latihan Soal Belum Dijawab</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 mb-6">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 text-center">
+                        <p class="text-[11px] font-bold text-slate-400 uppercase">Akurasi</p>
+                        <p id="drillAccuracyVal" class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-600 mt-1">0%</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 text-center">
+                        <p class="text-[11px] font-bold text-slate-400 uppercase">Terjawab</p>
+                        <p id="drillAnsweredVal" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-800 dark:text-white mt-1">0/0</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 text-center">
+                        <p class="text-[11px] font-bold text-slate-400 uppercase">Perlu Ulang</p>
+                        <p id="drillWrongVal" class="font-display font-extrabold text-2xl sm:text-3xl text-rose-500 mt-1">0</p>
+                    </div>
+                </div>
+
+                <h4 class="font-display font-bold text-sm mb-3 text-slate-700 dark:text-slate-200">Penguasaan Per Bab / Topik:</h4>
+                <div id="drillTopicBreakdown" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- MODE 3: SLIDE MATERI & EKSPOR -->
+        <section id="view-slides" class="mode-section hidden space-y-5">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-slate-100 dark:border-slate-800">
+                    <div>
+                        <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">🎥 Slide Ringkasan Materi</span>
+                        <h3 id="slidesMainTitle" class="font-display font-extrabold text-xl sm:text-2xl mt-0.5">Ringkasan Konsep Inti</h3>
+                    </div>
+                </div>
+
+                <div id="slidesContentList" class="space-y-5 text-base sm:text-lg leading-relaxed"></div>
+
+                <div class="mt-8 pt-6 border-t-2 border-dashed border-slate-200 dark:border-slate-800">
+                    <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h4 class="font-display font-bold text-base flex items-center gap-2">
+                                    <i data-lucide="download" class="w-4 h-4 text-emerald-600"></i> Ekspor Materi Sesuai Kisi-Kisi
+                                </h4>
+                                <p class="text-xs text-slate-500">Pilih bab yang ingin diunduh atau disalin:</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="toggleAllExportTopics(true)" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold">Pilih Semua</button>
+                                <button type="button" onclick="toggleAllExportTopics(false)" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold">Batal</button>
+                            </div>
+                        </div>
+
+                        <div id="exportTopicCheckboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4"></div>
+
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-slate-200/70 dark:border-slate-800">
+                            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer">
+                                <input type="checkbox" id="includeQuizInExport" checked class="w-4 h-4 rounded text-emerald-600">
+                                <span>Sertakan soal bank soal & pembahasan</span>
+                            </label>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="copySelectedExport()" class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 transition">
+                                    Salin Terpilih
+                                </button>
+                                <button type="button" onclick="downloadSelectedExport()" class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                                    Unduh (.txt)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODE 4: KISI-KISI -->
+        <section id="view-kisi" class="mode-section hidden">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                <div class="mb-5">
+                    <span class="text-xs font-extrabold text-emerald-600 uppercase tracking-wider">📋 Daftar Kisi-Kisi</span>
+                    <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-0.5">Indikator Kompetensi & Pemetaan Soal</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Klik salah satu kisi-kisi untuk langsung berlatih soal pada indikator tersebut.</p>
+                </div>
+
+                <div id="kisiListContainer" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- MODE 5: FLASHCARD 3D -->
+        <section id="view-flashcards" class="mode-section hidden">
+            <div class="max-w-xl mx-auto">
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <div>
+                        <h3 class="font-display font-extrabold text-lg">🎴 Flashcard 3D</h3>
+                        <p class="text-xs text-slate-500">Ketuk kartu untuk membalik istilah & penjelasan</p>
+                    </div>
+                    <span id="flashcardCounter" class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">
+                        1 / 1
+                    </span>
+                </div>
+
+                <div class="perspective-1000 w-full h-72 sm:h-80 cursor-pointer select-none" onclick="flipFlashcard()">
+                    <div id="flashcardInner" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
+                        <div class="absolute inset-0 backface-hidden bg-white dark:bg-slate-900 rounded-3xl p-7 border-2 border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span id="fcTopicTag" class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-lg">Istilah</span>
+                                <i data-lucide="rotate-cw" class="w-4 h-4 text-slate-400"></i>
+                            </div>
+                            <p id="flashcardFrontText" class="font-display font-bold text-xl sm:text-2xl text-center my-auto leading-snug">Memuat...</p>
+                            <p class="text-center text-[11px] text-slate-400">Ketuk untuk melihat jawaban</p>
+                        </div>
+
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-[#12805C] to-[#0A573E] text-white rounded-3xl p-7 shadow-md flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-lg">Jawaban</span>
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-200"></i>
+                            </div>
+                            <p id="flashcardBackText" class="text-base sm:text-lg font-medium text-center my-auto leading-relaxed">Memuat...</p>
+                            <p class="text-center text-[11px] text-emerald-200">Ketuk kembali untuk menutup</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 mt-5">
+                    <button type="button" onclick="prevFlashcard()" class="flex-1 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i> Sebelumnya
+                    </button>
+                    <button type="button" onclick="shuffleFlashcards()" class="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300" title="Acak Kartu">
+                        <i data-lucide="shuffle" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" onclick="nextFlashcard()" class="flex-1 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                        Selanjutnya <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODE 6: INPUT MATERI -->
+        <section id="view-input" class="mode-section hidden space-y-5">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl">Buat Bank Soal & Materi Baru</h3>
+                        <p class="text-xs sm:text-sm text-slate-500">Unggah file catatan atau tempel materi di box luas di bawah ini.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="goBackFromInput()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
+                            Kembali
+                        </button>
+                        <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 hover:bg-emerald-100 transition">
+                            <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                            <span>Upload (.pdf / .png / .jpg / .txt)</span>
+                            <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md,.csv,image/*" class="hidden" onchange="handleFileUpload(event, 'sourceTextInput', true)">
+                        </label>
+                    </div>
+                </div>
+
+                <textarea id="sourceTextInput" rows="13" class="w-full rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500 min-h-[260px]" placeholder="Unggah file PDF / foto catatan PNG di atas, atau tempel materi pelajaranmu di sini..."></textarea>
+                <div class="flex items-center justify-between mt-2 text-xs text-slate-400">
+                    <span id="charCount">0 karakter</span>
+                    <button type="button" onclick="clearInputForm()" class="text-rose-500 font-semibold hover:underline">Bersihkan teks</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mt-5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Mata Pelajaran (Otomatis dari File)</label>
+                        <input type="text" id="subjectNameInput" placeholder="Otomatis terisi saat upload file..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Jumlah Soal</label>
+                        <select id="quizCountSelect" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-semibold">
+                            <option value="5">5 Soal</option>
+                            <option value="6" selected>6 Soal</option>
+                            <option value="10">10 Soal</option>
+                            <option value="15">15 Soal</option>
+                            <option value="20">20 Soal</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Tingkat Kesulitan</label>
+                        <select id="quizDifficultySelect" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-semibold">
+                            <option value="Level 1 (Dasar)">Level 1 — Dasar</option>
+                            <option value="Level 2 (Sedang)" selected>Level 2 — Sedang</option>
+                            <option value="Level 3 (HOTS)">Level 3 — HOTS Sulit</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-3">
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Format Tipe Soal</label>
+                        <select id="questionFormatSelect" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-semibold">
+                            <option value="MIXED" selected>Campuran Otomatis (PG, PG Kompleks, Benar/Salah, Sebab-Akibat)</option>
+                            <option value="PG">Hanya Pilihan Ganda (PG)</option>
+                            <option value="PG_KOMPLEKS">Hanya PG Kompleks (Pilih Lebih dari 1)</option>
+                            <option value="BENAR_SALAH">Hanya Benar / Salah</option>
+                            <option value="SEBAB_AKIBAT">Hanya Sebab - Akibat</option>
+                        </select>
+                    </div>
+
+                    <div class="sm:col-span-3 space-y-2 pt-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label class="block text-[11px] font-bold uppercase text-slate-500">Pilih Fokus Latihan (Tinggal Klik):</label>
+                            <label class="cursor-pointer inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 hover:underline">
+                                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                                <span>Upload Foto/File Kisi-Kisi (.png/.pdf)</span>
+                                <input type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md,image/*" class="hidden" onchange="handleFileUpload(event, 'syllabusFocusInput', false)">
+                            </label>
+                        </div>
+
+                        <div id="focusPresetChips" class="flex flex-wrap gap-2">
+                            <button type="button" onclick="toggleFocusPreset(this, 'Semua Bab Merata')" class="focus-chip active px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-emerald-600 text-white border-emerald-600">
+                                📚 Semua Bab Merata
+                            </button>
+                            <button type="button" onclick="toggleFocusPreset(this, 'Konsep Dasar & Hafalan Istilah')" class="focus-chip px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-500">
+                                🧠 Konsep & Hafalan Istilah
+                            </button>
+                            <button type="button" onclick="toggleFocusPreset(this, 'Analisis Kasus & Penalaran HOTS')" class="focus-chip px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-500">
+                                🔍 Analisis & Studi Kasus
+                            </button>
+                            <button type="button" onclick="toggleFocusPreset(this, 'Perhitungan, Rumus & Aplikasi')" class="focus-chip px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-500">
+                                📐 Perhitungan & Rumus
+                            </button>
+                            <button type="button" onclick="toggleFocusPreset(this, 'Persiapan Ulangan Harian')" class="focus-chip px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-500">
+                                ⚡ Ulangan Harian
+                            </button>
+                            <button type="button" onclick="toggleFocusPreset(this, 'Simulasi Ujian Akhir Semester (PAS/PAT)')" class="focus-chip px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-500">
+                                🎯 Simulasi Ujian Akhir
+                            </button>
+                            <button type="button" onclick="toggleCustomKisiBox()" class="px-3 py-1.5 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-500 hover:text-emerald-600 transition">
+                                + Catatan Kisi-Kisi Tambahan
+                            </button>
+                        </div>
+
+                        <textarea id="syllabusFocusInput" rows="2" placeholder="Hasil ekstraksi file kisi-kisi atau catatan tambahan akan muncul di sini..." class="hidden w-full mt-2 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                    </div>
+                </div>
+
+                <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+                    <button type="button" onclick="openSettingsModal()" class="text-xs font-bold text-slate-500 hover:text-emerald-600 flex items-center gap-1.5">
+                        <i data-lucide="key" class="w-3.5 h-3.5"></i>
+                        <span id="inputApiHint">Atur Gemini API Key (Saat ini: Mode Demo)</span>
+                    </button>
+                    <button type="button" onclick="generateStudyMaterials()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 transition">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Generate Bank Soal & Kisi-Kisi</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800">
+                <h4 class="font-display font-bold text-sm mb-3 flex items-center gap-2">
+                    <i data-lucide="history" class="w-4 h-4 text-emerald-600"></i> Riwayat Paket Belajar
+                </h4>
+                <div id="historyList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL PENGATURAN GEMINI API KEY -->
+    <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display font-extrabold text-lg flex items-center gap-2">
+                    <i data-lucide="key-round" class="w-5 h-5 text-emerald-600"></i> Gemini API Key Pribadi
+                </h3>
+                <button type="button" onclick="closeSettingsModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                Ambil kunci gratis di <a href="https://aistudio.google.com" target="_blank" class="text-emerald-600 font-bold underline">aistudio.google.com</a> lalu tempel di bawah ini agar aplikasi bisa membuat soal dan kisi-kisi asli dari file Anda.
+            </p>
+            <input type="password" id="apiKeyInput" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm mb-4 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="clearApiKey()" class="px-4 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50">Hapus Key</button>
+                <button type="button" onclick="saveApiKey()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Simpan API Key</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOADING OVERLAY -->
+    <div id="loadingOverlay" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 max-w-sm w-full text-center border border-slate-200 dark:border-slate-800 shadow-2xl">
+            <div class="w-12 h-12 border-4 border-emerald-200 border-t-emerald-600 rounded-full animate-spin mx-auto mb-4"></div>
+            <h3 class="font-display font-bold text-lg mb-1">Menyusun Bank Soal AI</h3>
+            <p id="loadingStepText" class="text-xs text-slate-500">Menganalisis indikator kisi-kisi materi...</p>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toastNotification" class="fixed bottom-5 right-4 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-2xl shadow-lg text-xs font-bold flex items-center gap-2">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+        <span id="toastMessage">Berhasil!</span>
+    </div>
+
+    <script>
+        const SEBAB_AKIBAT_OPTIONS = [
+            'Pernyataan BENAR, alasan BENAR, dan keduanya menunjukkan hubungan SEBAB-AKIBAT.',
+            'Pernyataan BENAR, alasan BENAR, tetapi keduanya TIDAK menunjukkan hubungan sebab-akibat.',
+            'Pernyataan BENAR dan alasan SALAH.',
+            'Pernyataan SALAH dan alasan BENAR.',
+            'Pernyataan dan alasan keduanya SALAH.'
+        ];
+
+        const MOTIVATION_QUOTES = [
+            {
+                quote: '"Sedikit demi sedikit yang dipelajari dengan konsisten akan mengalahkan belajar semalam suntuk."',
+                author: '— Ruang Belajar Pribadimu'
+            },
+            {
+                quote: '"Setiap halaman yang kamu pahami hari ini adalah satu langkah lebih dekat menuju versi terbaik dirimu."',
+                author: '— Semangat Terus, Jangan Menyerah!'
+            },
+            {
+                quote: '"Tidak perlu langsung sempurna. Mulai dari satu bab kecil, kerjakan kuisnya, dan lihat progresmu bertumbuh."',
+                author: '— belajarnyukkk'
+            },
+            {
+                quote: '"Kesalahan saat latihan soal bukan tanda gagal, melainkan petunjuk bagian mana yang perlu kamu kuasai."',
+                author: '— Fokus & Konsisten'
+            },
+            {
+                quote: '"Masa depan dibentuk oleh apa yang kamu pelajari hari ini, bukan yang kamu tunda sampai besok."',
+                author: '— Mulai Sekarang'
+            }
+        ];
+
+        let appData = null;
+        let historyItems = [];
+        let filteredQuestions = [];
+        let currentQIndex = 0;
+        let userAnswers = {};
+        let fcIndex = 0;
+        let fcFlipped = false;
+        let quoteIndex = 0;
+        let selectedFocusPresets = ['Semua Bab Merata'];
+
+        let timerSeconds = 25 * 60;
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.pdfjsLib) {
+                pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            }
+            if (window.lucide) lucide.createIcons();
+            initTheme();
+            checkSavedApiKey();
+            loadSavedHistory();
+
+            const textInput = document.getElementById('sourceTextInput');
+            if (textInput) {
+                textInput.addEventListener('input', updateCharCount);
+                updateCharCount();
+            }
+
+            renderInitialState();
+        });
+
+        function initTheme() {
+            const saved = localStorage.getItem('belajarnyukkk_theme');
+            if (saved === 'dark') document.documentElement.classList.add('dark');
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('belajarnyukkk_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        function renderInitialState() {
+            quoteIndex = Math.floor(Math.random() * MOTIVATION_QUOTES.length);
+            updateMotivationDisplay();
+            renderHistoryList();
+            switchMode('welcome');
+        }
+
+        function nextMotivationQuote() {
+            quoteIndex = (quoteIndex + 1) % MOTIVATION_QUOTES.length;
+            updateMotivationDisplay();
+        }
+
+        function updateMotivationDisplay() {
+            const q = MOTIVATION_QUOTES[quoteIndex];
+            document.getElementById('dailyQuoteText').textContent = q.quote;
+            document.getElementById('dailyQuoteAuthor').textContent = q.author;
+            if (!appData) {
+                document.getElementById('heroSubtitle').textContent = q.quote;
+            }
+        }
+
+        function switchMode(modeName) {
+            if (!appData && ['bank', 'drill', 'slides', 'kisi', 'flashcards'].includes(modeName)) {
+                showToast('Unggah atau masukkan materi terlebih dahulu ya!');
+                modeName = 'welcome';
+            }
+
+            document.querySelectorAll('.mode-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`view-${modeName}`);
+            if (target) target.classList.remove('hidden');
+
+            const hero = document.getElementById('heroBannerSection');
+            if (modeName === 'input') {
+                hero.classList.add('hidden');
+            } else {
+                hero.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.mode-tab').forEach(btn => {
+                if (btn.dataset.mode === modeName) {
+                    btn.className = 'mode-tab active px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 bg-slate-900 text-white dark:bg-emerald-600 dark:text-white shadow-xs';
+                } else {
+                    btn.className = 'mode-tab px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+                }
+            });
+
+            if (modeName === 'drill' && appData) renderDrillStats();
+        }
+
+        function goBackFromInput() {
+            if (appData) switchMode('bank');
+            else switchMode('welcome');
+        }
+
+        function toggleFocusPreset(btn, label) {
+            if (label === 'Semua Bab Merata') {
+                selectedFocusPresets = ['Semua Bab Merata'];
+                document.querySelectorAll('.focus-chip').forEach(c => {
+                    c.className = 'focus-chip px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-500';
+                });
+                btn.className = 'focus-chip active px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-emerald-600 text-white border-emerald-600';
+                return;
+            }
+
+            selectedFocusPresets = selectedFocusPresets.filter(item => item !== 'Semua Bab Merata');
+            const allBtn = document.querySelector('.focus-chip');
+            if (allBtn) {
+                allBtn.className = 'focus-chip px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-500';
+            }
+
+            const idx = selectedFocusPresets.indexOf(label);
+            if (idx > -1) {
+                selectedFocusPresets.splice(idx, 1);
+                btn.className = 'focus-chip px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-500';
+            } else {
+                selectedFocusPresets.push(label);
+                btn.className = 'focus-chip active px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-emerald-600 text-white border-emerald-600';
+            }
+
+            if (selectedFocusPresets.length === 0 && allBtn) {
+                selectedFocusPresets = ['Semua Bab Merata'];
+                allBtn.className = 'focus-chip active px-3 py-1.5 rounded-xl border text-xs font-bold transition bg-emerald-600 text-white border-emerald-600';
+            }
+        }
+
+        function toggleCustomKisiBox() {
+            const box = document.getElementById('syllabusFocusInput');
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden')) box.focus();
+        }
+
+        function toggleTimer() {
+            if (isTimerRunning) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                showToast('Timer dijeda');
+            } else {
+                isTimerRunning = true;
+                showToast('Timer ujian dimulai!');
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        isTimerRunning = false;
+                        showToast('Waktu ujian habis!');
+                    }
+                }, 1000);
+            }
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+            const secs = String(timerSeconds % 60).padStart(2, '0');
+            document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+        }
+
+        function renderEntireApp() {
+            if (!appData) return;
+            document.getElementById('headerSubjectLabel').textContent = appData.subject || 'Materi';
+            document.getElementById('heroBadgeLabel').textContent = 'Mata Pelajaran Aktif';
+            document.getElementById('heroTitle').textContent = appData.title;
+            document.getElementById('heroSubtitle').textContent = appData.subtitle;
+            document.getElementById('heroStatsBadge').textContent = `${appData.questions.length} Kisi • ${appData.questions.length} Soal`;
+
+            const primaryBtn = document.getElementById('heroPrimaryBtn');
+            primaryBtn.onclick = startRandomDrill;
+            primaryBtn.innerHTML = '<span>⚡ Mulai Drill Acak</span>';
+            document.getElementById('heroSecondaryBtn').classList.remove('hidden');
+
+            const topics = [...new Set(appData.questions.map(q => q.topic))];
+            const filterSelect = document.getElementById('topicFilterSelect');
+            filterSelect.innerHTML = `<option value="ALL">Semua Soal (${appData.questions.length})</option>` +
+                topics.map(t => {
+                    const count = appData.questions.filter(q => q.topic === t).length;
+                    return `<option value="${t}">${t} (${count} Soal)</option>`;
+                }).join('');
+
+            filteredQuestions = [...appData.questions];
+            currentQIndex = 0;
+            fcIndex = 0;
+            fcFlipped = false;
+
+            renderQuestionGrid();
+            renderActiveQuestion();
+            renderSlidesAndExport();
+            renderKisiKisi();
+            renderFlashcard();
+            renderHistoryList();
+            updateScoreCounters();
+            switchMode('bank');
+        }
+
+        function getQuestionTypeLabel(type) {
+            const map = {
+                'PG': 'Pilihan Ganda',
+                'PG_KOMPLEKS': 'PG Kompleks (Multi-Pilih)',
+                'BENAR_SALAH': 'Benar / Salah',
+                'SEBAB_AKIBAT': 'Sebab - Akibat'
+            };
+            return map[type] || 'Pilihan Ganda';
+        }
+
+        function isQuestionEvaluated(q) {
+            const ans = userAnswers[q.id];
+            if (ans === undefined) return false;
+            if (q.type === 'PG_KOMPLEKS') return Boolean(ans && ans.submitted);
+            return true;
+        }
+
+        function isQuestionCorrect(q) {
+            const ans = userAnswers[q.id];
+            if (!isQuestionEvaluated(q)) return false;
+            if (q.type === 'PG_KOMPLEKS') {
+                const sel = [...(ans.selected || [])].sort().join(',');
+                const cor = [...(q.correctIndices || [])].sort().join(',');
+                return sel === cor;
+            }
+            return ans === q.correctIndex;
+        }
+
+        function applyTopicFilter() {
+            const selected = document.getElementById('topicFilterSelect').value;
+            if (selected === 'ALL') {
+                filteredQuestions = [...appData.questions];
+            } else {
+                filteredQuestions = appData.questions.filter(q => q.topic === selected);
+            }
+            currentQIndex = 0;
+            renderQuestionGrid();
+            renderActiveQuestion();
+        }
+
+        function startRandomDrill() {
+            if (!appData) return;
+            switchMode('bank');
+            document.getElementById('topicFilterSelect').value = 'ALL';
+            filteredQuestions = [...appData.questions].sort(() => Math.random() - 0.5);
+            currentQIndex = 0;
+            renderQuestionGrid();
+            renderActiveQuestion();
+            showToast('Mode Drill Acak dimulai!');
+        }
+
+        function startUnansweredDrill() {
+            if (!appData) return;
+            const unanswered = appData.questions.filter(q => !isQuestionEvaluated(q));
+            if (!unanswered.length) {
+                showToast('Semua soal sudah dijawab! Gunakan tombol Reset untuk mengulang.');
+                return;
+            }
+            switchMode('bank');
+            filteredQuestions = unanswered;
+            currentQIndex = 0;
+            renderQuestionGrid();
+            renderActiveQuestion();
+            showToast(`Menampilkan ${unanswered.length} soal yang belum dijawab`);
+        }
+
+        function resetQuestionProgress() {
+            if (!appData) return;
+            userAnswers = {};
+            timerSeconds = 25 * 60;
+            updateTimerDisplay();
+            updateScoreCounters();
+            renderQuestionGrid();
+            renderActiveQuestion();
+            renderDrillStats();
+            showToast('Progres jawaban direset');
+        }
+
+        function updateScoreCounters() {
+            if (!appData) return;
+            let correct = 0;
+            let wrong = 0;
+            appData.questions.forEach(q => {
+                if (isQuestionEvaluated(q)) {
+                    if (isQuestionCorrect(q)) correct++;
+                    else wrong++;
+                }
+            });
+            document.getElementById('countCorrect').textContent = correct;
+            document.getElementById('countWrong').textContent = wrong;
+        }
+
+        function renderQuestionGrid() {
+            const grid = document.getElementById('questionNumberGrid');
+            grid.innerHTML = filteredQuestions.map((q, idx) => {
+                const evaluated = isQuestionEvaluated(q);
+                const isActive = idx === currentQIndex;
+                let styleClass = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200';
+
+                if (evaluated) {
+                    if (isQuestionCorrect(q)) {
+                        styleClass = 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-400 text-emerald-700 dark:text-emerald-300';
+                    } else {
+                        styleClass = 'bg-rose-50 dark:bg-rose-950/60 border-rose-400 text-rose-700 dark:text-rose-300';
+                    }
+                }
+
+                if (isActive) {
+                    styleClass += ' ring-2 ring-slate-900 dark:ring-white scale-105';
+                }
+
+                return `
+                    <button type="button" onclick="jumpToQuestion(${idx})" class="w-10 h-10 rounded-xl border font-display font-bold text-xs shrink-0 transition flex items-center justify-center ${styleClass}">
+                        ${q.id}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function jumpToQuestion(idx) {
+            currentQIndex = idx;
+            renderQuestionGrid();
+            renderActiveQuestion();
+        }
+
+        function renderActiveQuestion() {
+            if (!filteredQuestions.length) return;
+            const q = filteredQuestions[currentQIndex];
+            const qType = q.type || 'PG';
+            const evaluated = isQuestionEvaluated(q);
+
+            const shortTag = qType === 'PG_KOMPLEKS' ? 'PGK' : (qType === 'BENAR_SALAH' ? 'B/S' : (qType === 'SEBAB_AKIBAT' ? 'S-A' : 'PG'));
+            document.getElementById('qTopicBadge').textContent = `${q.topic.toUpperCase()} (${shortTag} • No. ${q.id})`;
+            document.getElementById('qDifficultyPill').textContent = `${getQuestionTypeLabel(qType)} • ${q.level || appData.difficulty}`;
+            document.getElementById('qText').innerHTML = q.question.replace(/\n/g, '<br>');
+            document.getElementById('qFooterCounter').textContent = `${currentQIndex + 1} / ${filteredQuestions.length}`;
+
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            const optsContainer = document.getElementById('qOptionsContainer');
+
+            if (qType === 'PG_KOMPLEKS') {
+                const state = userAnswers[q.id] || { selected: [], submitted: false };
+                const correctSet = new Set(q.correctIndices || []);
+
+                let html = `<p class="text-xs font-bold text-indigo-600 dark:text-indigo-400 mb-2">Pilih semua pernyataan yang benar, lalu tekan tombol periksa:</p>`;
+                html += q.options.map((opt, idx) => {
+                    const isChecked = state.selected.includes(idx);
+                    let btnStyle = isChecked
+                        ? 'border-2 border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40'
+                        : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-indigo-400';
+                    let boxIcon = isChecked ? '☑' : '☐';
+
+                    if (evaluated) {
+                        if (correctSet.has(idx)) {
+                            btnStyle = 'border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200';
+                            boxIcon = '✓';
+                        } else if (isChecked && !correctSet.has(idx)) {
+                            btnStyle = 'border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200';
+                            boxIcon = '✕';
+                        } else {
+                            btnStyle = 'border-slate-200 dark:border-slate-800 opacity-55';
+                        }
+                    }
+
+                    return `
+                        <button type="button" onclick="toggleComplexOption(${idx})" ${evaluated ? 'disabled' : ''} class="w-full text-left p-3.5 sm:p-4 rounded-2xl border transition flex items-center gap-3 ${btnStyle}">
+                            <span class="w-7 h-7 rounded-lg border font-bold text-sm flex items-center justify-center shrink-0 bg-white dark:bg-slate-800">
+                                ${boxIcon}
+                            </span>
+                            <span class="text-xs sm:text-sm font-medium leading-snug">${opt}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                if (!evaluated) {
+                    html += `
+                        <button type="button" onclick="submitComplexQuestion()" class="mt-3 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+                            Periksa Jawaban PG Kompleks
+                        </button>
+                    `;
+                }
+                optsContainer.innerHTML = html;
+            } else {
+                const userChoice = userAnswers[q.id];
+                optsContainer.innerHTML = q.options.map((opt, idx) => {
+                    let btnStyle = 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-emerald-500';
+                    let badgeStyle = 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200';
+
+                    if (evaluated) {
+                        if (idx === q.correctIndex) {
+                            btnStyle = 'border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200';
+                            badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+                        } else if (idx === userChoice) {
+                            btnStyle = 'border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200';
+                            badgeStyle = 'bg-rose-600 text-white border-rose-600';
+                        } else {
+                            btnStyle = 'border-slate-200 dark:border-slate-800 opacity-55';
+                        }
+                    }
+
+                    const badgeLabel = qType === 'BENAR_SALAH' ? (idx === 0 ? 'B' : 'S') : letters[idx];
+
+                    return `
+                        <button type="button" onclick="answerQuestion(${idx})" ${evaluated ? 'disabled' : ''} class="w-full text-left p-3.5 sm:p-4 rounded-2xl border transition flex items-center gap-3 ${btnStyle}">
+                            <span class="w-7 h-7 rounded-lg border font-bold text-xs flex items-center justify-center shrink-0 ${badgeStyle}">
+                                ${badgeLabel}
+                            </span>
+                            <span class="text-xs sm:text-sm font-medium leading-snug">${opt}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const expBox = document.getElementById('qExplanationBox');
+            if (evaluated) {
+                const isCorrect = isQuestionCorrect(q);
+                let correctText = '';
+                if (qType === 'PG_KOMPLEKS') {
+                    correctText = (q.correctIndices || []).map(i => `Pernyataan #${i + 1}`).join(' & ');
+                } else {
+                    correctText = q.options[q.correctIndex];
+                }
+
+                document.getElementById('qExplanationStatus').innerHTML = isCorrect
+                    ? `<span class="text-emerald-700 dark:text-emerald-400">✓ Jawaban Benar!</span>`
+                    : `<span class="text-rose-600 dark:text-rose-400">✕ Kurang Tepat (Kunci: ${correctText})</span>`;
+                document.getElementById('qExplanationText').textContent = q.explanation;
+                expBox.classList.remove('hidden');
+            } else {
+                expBox.classList.add('hidden');
+            }
+        }
+
+        function answerQuestion(optionIdx) {
+            const q = filteredQuestions[currentQIndex];
+            if (isQuestionEvaluated(q)) return;
+            userAnswers[q.id] = optionIdx;
+            updateScoreCounters();
+            renderQuestionGrid();
+            renderActiveQuestion();
+        }
+
+        function toggleComplexOption(optionIdx) {
+            const q = filteredQuestions[currentQIndex];
+            if (isQuestionEvaluated(q)) return;
+            const current = userAnswers[q.id] || { selected: [], submitted: false };
+            const exists = current.selected.indexOf(optionIdx);
+            if (exists > -1) current.selected.splice(exists, 1);
+            else current.selected.push(optionIdx);
+            userAnswers[q.id] = current;
+            renderActiveQuestion();
+        }
+
+        function submitComplexQuestion() {
+            const q = filteredQuestions[currentQIndex];
+            const current = userAnswers[q.id];
+            if (!current || !current.selected.length) {
+                showToast('Pilih minimal satu pernyataan terlebih dahulu');
+                return;
+            }
+            current.submitted = true;
+            updateScoreCounters();
+            renderQuestionGrid();
+            renderActiveQuestion();
+        }
+
+        function nextQuestion() {
+            if (currentQIndex + 1 < filteredQuestions.length) {
+                currentQIndex++;
+                renderQuestionGrid();
+                renderActiveQuestion();
+            } else {
+                showToast('Sudah mencapai soal terakhir di filter ini');
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQIndex > 0) {
+                currentQIndex--;
+                renderQuestionGrid();
+                renderActiveQuestion();
+            }
+        }
+
+        // ==========================================
+        // RENDER DRILL STATS, SLIDES, KISI-KISI, & FLASHCARDS
+        // ==========================================
+        function renderDrillStats() {
+            if (!appData) return;
+            const total = appData.questions.length;
+            let answered = 0;
+            let correct = 0;
+            let wrong = 0;
+
+            appData.questions.forEach(q => {
+                if (isQuestionEvaluated(q)) {
+                    answered++;
+                    if (isQuestionCorrect(q)) correct++;
+                    else wrong++;
+                }
+            });
+
+            const accuracy = answered ? Math.round((correct / answered) * 100) : 0;
+            document.getElementById('drillAccuracyVal').textContent = `${accuracy}%`;
+            document.getElementById('drillAnsweredVal').textContent = `${answered}/${total}`;
+            document.getElementById('drillWrongVal').textContent = wrong;
+
+            const topics = [...new Set(appData.questions.map(q => q.topic))];
+            const breakdown = document.getElementById('drillTopicBreakdown');
+            breakdown.innerHTML = topics.map(topic => {
+                const qs = appData.questions.filter(q => q.topic === topic);
+                const c = qs.filter(q => isQuestionEvaluated(q) && isQuestionCorrect(q)).length;
+                const pct = Math.round((c / qs.length) * 100);
+                return `
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+                        <div class="flex items-center justify-between text-xs font-bold mb-2">
+                            <span>${topic}</span>
+                            <span class="text-emerald-600">${c}/${qs.length} Benar (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                            <div class="h-full bg-emerald-600 rounded-full transition-all" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderSlidesAndExport() {
+            if (!appData) return;
+            document.getElementById('slidesMainTitle').textContent = `Ringkasan Materi: ${appData.subject}`;
+            const slides = appData.slides || [];
+            document.getElementById('slidesContentList').innerHTML = slides.map((s, idx) => `
+                <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600">Bab / Bagian ${idx + 1}</span>
+                    <h4 class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white mt-0.5 mb-3">${s.heading}</h4>
+                    <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 list-disc pl-5">
+                        ${(s.points || []).map(p => `<li>${p}</li>`).join('')}
+                    </ul>
+                </div>
+            `).join('');
+
+            const exportContainer = document.getElementById('exportTopicCheckboxes');
+            exportContainer.innerHTML = slides.map((s, idx) => `
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold cursor-pointer">
+                    <input type="checkbox" class="export-topic-cb w-4 h-4 rounded text-emerald-600" value="${idx}" checked>
+                    <span class="truncate">${s.heading}</span>
+                </label>
+            `).join('');
+        }
+
+        function toggleAllExportTopics(checked) {
+            document.querySelectorAll('.export-topic-cb').forEach(cb => cb.checked = checked);
+        }
+
+        function buildExportText() {
+            if (!appData) return '';
+            const selectedIndices = [...document.querySelectorAll('.export-topic-cb:checked')].map(cb => parseInt(cb.value, 10));
+            let text = `=== ${appData.title.toUpperCase()} ===\n${appData.subtitle}\n\n`;
+
+            selectedIndices.forEach(idx => {
+                const s = appData.slides[idx];
+                if (s) {
+                    text += `## ${s.heading}\n`;
+                    (s.points || []).forEach(p => {
+                        text += `- ${p.replace(/<[^>]+>/g, '')}\n`;
+                    });
+                    text += `\n`;
+                }
+            });
+
+            if (document.getElementById('includeQuizInExport').checked) {
+                text += `=== BANK SOAL & PEMBAHASAN ===\n\n`;
+                appData.questions.forEach(q => {
+                    text += `${q.id}. [${getQuestionTypeLabel(q.type)}] ${q.question}\n`;
+                    (q.options || []).forEach((opt, i) => {
+                        text += `   ${String.fromCharCode(65 + i)}. ${opt}\n`;
+                    });
+                    text += `   Pembahasan: ${q.explanation}\n\n`;
+                });
+            }
+            return text;
+        }
+
+        function copySelectedExport() {
+            const text = buildExportText();
+            if (!text) return;
+            navigator.clipboard.writeText(text);
+            showToast('Materi terpilih berhasil disalin!');
+        }
+
+        function downloadSelectedExport() {
+            const text = buildExportText();
+            if (!text) return;
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${(appData.subject || 'belajarnyukkk').toLowerCase().replace(/\s+/g, '_')}_materi.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('File materi diunduh!');
+        }
+
+        function renderKisiKisi() {
+            if (!appData) return;
+            const container = document.getElementById('kisiListContainer');
+            container.innerHTML = appData.questions.map((q, idx) => `
+                <div onclick="openQuestionFromKisi(${idx})" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500 cursor-pointer transition flex items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold">Kisi #${q.id}</span>
+                            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">${q.topic}</span>
+                            <span class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 text-[10px] font-bold">${getQuestionTypeLabel(q.type)}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${q.kisi || q.question.slice(0, 90) + '...'}</p>
+                    </div>
+                    <i data-lucide="arrow-right-circle" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+                </div>
+            `).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function openQuestionFromKisi(idx) {
+            document.getElementById('topicFilterSelect').value = 'ALL';
+            filteredQuestions = [...appData.questions];
+            currentQIndex = idx;
+            switchMode('bank');
+            renderQuestionGrid();
+            renderActiveQuestion();
+        }
+
+        function renderFlashcard() {
+            if (!appData || !appData.flashcards || !appData.flashcards.length) return;
+            const cards = appData.flashcards;
+            const card = cards[fcIndex % cards.length];
+            document.getElementById('flashcardCounter').textContent = `${(fcIndex % cards.length) + 1} / ${cards.length}`;
+            document.getElementById('fcTopicTag').textContent = card.topic || appData.subject;
+            document.getElementById('flashcardFrontText').textContent = card.front;
+            document.getElementById('flashcardBackText').textContent = card.back;
+            fcFlipped = false;
+            document.getElementById('flashcardInner').classList.remove('rotate-y-180');
+        }
+
+        function flipFlashcard() {
+            fcFlipped = !fcFlipped;
+            const inner = document.getElementById('flashcardInner');
+            if (fcFlipped) inner.classList.add('rotate-y-180');
+            else inner.classList.remove('rotate-y-180');
+        }
+
+        function nextFlashcard() {
+            if (!appData || !appData.flashcards.length) return;
+            fcIndex = (fcIndex + 1) % appData.flashcards.length;
+            renderFlashcard();
+        }
+
+        function prevFlashcard() {
+            if (!appData || !appData.flashcards.length) return;
+            fcIndex = (fcIndex - 1 + appData.flashcards.length) % appData.flashcards.length;
+            renderFlashcard();
+        }
+
+        function shuffleFlashcards() {
+            if (!appData || !appData.flashcards.length) return;
+            appData.flashcards.sort(() => Math.random() - 0.5);
+            fcIndex = 0;
+            renderFlashcard();
+            showToast('Kartu flashcard diacak!');
+        }
+
+        // ==========================================
+        // INPUT MATERI (PDF, PNG/JPG, TXT) & DETEKSI MAPEL OTOMATIS
+        // ==========================================
+        function updateCharCount() {
+            const len = document.getElementById('sourceTextInput').value.length;
+            document.getElementById('charCount').textContent = `${len.toLocaleString('id-ID')} karakter`;
+        }
+
+        function clearInputForm() {
+            document.getElementById('sourceTextInput').value = '';
+            document.getElementById('subjectNameInput').value = '';
+            document.getElementById('syllabusFocusInput').value = '';
+            updateCharCount();
+            showToast('Form input dibersihkan');
+        }
+
+        function detectSubjectFromFileAndText(fileName, extractedText) {
+            const cleanName = fileName
+                .replace(/\.[^/.]+$/, '')
+                .replace(/[_-]+/g, ' ')
+                .replace(/\b(materi|modul|rangkuman|catatan|soal|kisi|kelas|bab|xi|xii|x|10|11|12|semester|ganjil|genap|2024|2025|2026|2027)\b/gi, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+
+            const subjectMap = [
+                { name: 'Matematika', regex: /\b(matematika|aljabar|trigonometri|kalkulus|integral|turunan|matriks|vektor|logaritma|persamaan kuadrat)\b/i },
+                { name: 'Fisika', regex: /\b(fisika|kinematika|dinamika|hukum newton|termodinamika|listrik statis|medan magnet|gelombang|optik|momentum)\b/i },
+                { name: 'Kimia', regex: /\b(kimia|stoikiometri|ikatan kimia|asam basa|larutan penyangga|hidrolisis|redoks|elektrokimia|hidrokarbon)\b/i },
+                { name: 'Biologi', regex: /\b(biologi|mitokondria|fotosintesis|sistem gerak|sistem pencernaan|sintesis protein|mitosis|meiosis|ekosistem)\b/i },
+                { name: 'Ekonomi', regex: /\b(ekonomi|inflasi|permintaan dan penawaran|akuntansi|jurnal umum|neraca saldo|pendapatan nasional|kebijakan moneter)\b/i },
+                { name: 'Sejarah', regex: /\b(sejarah|proklamasi|kolonialisme|kerajaan majapahit|orde baru|reformasi|perang dunia|pergerakan nasional)\b/i },
+                { name: 'Geografi', regex: /\b(geografi|litosfer|atmosfer|hidrosfer|biosfer|peta|penginderaan jauh|sig|lempeng tektonik)\b/i },
+                { name: 'Sosiologi', regex: /\b(sosiologi|interaksi sosial|stratifikasi sosial|mobilitas sosial|konflik sosial|lembaga sosial)\b/i },
+                { name: 'Bahasa Indonesia', regex: /\b(bahasa indonesia|teks eksposisi|teks argumentasi|kalimat efektif|paragraf deduktif|majaz|puisi|cerpen)\b/i },
+                { name: 'Bahasa Inggris', regex: /\b(bahasa inggris|english|narrative text|recount text|passive voice|conditional sentence|tenses)\b/i },
+                { name: 'Informatika', regex: /\b(informatika|algoritma|pemrograman|jaringan komputer|basis data|database|struktur data|html|python)\b/i },
+                { name: 'PPKn', regex: /\b(ppkn|pancasila|uud 1945|hak asasi manusia|demokrasi|kedaulatan rakyat|konstitusi)\b/i }
+            ];
+
+            const sample = `${cleanName} ${(extractedText || '').slice(0, 1200)}`;
+            for (const item of subjectMap) {
+                if (item.regex.test(sample)) return item.name;
+            }
+
+            if (cleanName.length >= 3) {
+                return cleanName.replace(/\b\w/g, c => c.toUpperCase());
+            }
+            return 'Materi Belajar';
+        }
+
+        async function extractTextFromPDF(arrayBuffer) {
+            const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            let fullText = '';
+            for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                const page = await pdf.getPage(pageNum);
+                const textContent = await page.getTextContent();
+                const pageText = textContent.items.map(item => item.str).join(' ');
+                fullText += `--- Halaman ${pageNum} ---\n${pageText}\n\n`;
+            }
+            return fullText.trim();
+        }
+
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const base64 = reader.result.split(',')[1];
+                    resolve(base64);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function extractTextFromImage(file) {
+            const apiKey = localStorage.getItem('belajarnyukkk_api_key');
+
+            if (apiKey && apiKey.length > 10) {
+                const base64Data = await fileToBase64(file);
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [
+                                { text: 'Transkripsikan seluruh teks, catatan, tabel, atau kisi-kisi yang ada di dalam gambar ini secara rapi dan lengkap dalam bahasa aslinya tanpa komentar pembuka.' },
+                                { inlineData: { mimeType: file.type || 'image/png', data: base64Data } }
+                            ]
+                        }]
+                    })
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text && text.trim()) return text.trim();
+                }
+            }
+
+            if (window.Tesseract) {
+                const worker = await Tesseract.createWorker('ind+eng');
+                const ret = await worker.recognize(file);
+                await worker.terminate();
+                return (ret.data.text || '').trim();
+            }
+
+            throw new Error('Gagal membaca gambar.');
+        }
+
+        async function handleFileUpload(event, targetTextareaId = 'sourceTextInput', autoDetectSubject = true) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const targetEl = document.getElementById(targetTextareaId);
+            if (!targetEl) return;
+
+            const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+            const isImage = file.type.startsWith('image/') || /\.(png|jpe?g|webp)$/i.test(file.name);
+
+            try {
+                let extracted = '';
+
+                if (isPdf) {
+                    showToast(`Membaca PDF "${file.name}"...`);
+                    const buffer = await file.arrayBuffer();
+                    extracted = await extractTextFromPDF(buffer);
+                    if (!extracted) {
+                        showToast('PDF kosong atau berupa hasil scan gambar');
+                        return;
+                    }
+                } else if (isImage) {
+                    showToast(`Membaca teks dari gambar "${file.name}"...`);
+                    extracted = await extractTextFromImage(file);
+                    if (!extracted) {
+                        showToast('Teks tidak terbaca jelas pada gambar');
+                        return;
+                    }
+                } else {
+                    extracted = await file.text();
+                }
+
+                targetEl.value = extracted;
+                if (targetTextareaId === 'syllabusFocusInput') {
+                    targetEl.classList.remove('hidden');
+                }
+                if (targetTextareaId === 'sourceTextInput') {
+                    updateCharCount();
+                    if (autoDetectSubject) {
+                        const detectedSubject = detectSubjectFromFileAndText(file.name, extracted);
+                        document.getElementById('subjectNameInput').value = detectedSubject;
+                        showToast(`File dibaca! Mapel terdeteksi: ${detectedSubject}`);
+                        return;
+                    }
+                }
+
+                showToast(`File "${file.name}" berhasil dibaca!`);
+            } catch (err) {
+                console.error(err);
+                showToast('Gagal membaca file. Pastikan file valid & tidak terkunci.');
+            } finally {
+                event.target.value = '';
+            }
+        }
+
+        async function generateStudyMaterials() {
+            const rawText = document.getElementById('sourceTextInput').value.trim();
+            if (rawText.length < 30) {
+                showToast('Unggah file atau masukkan materi minimal 30 karakter');
+                return;
+            }
+
+            let subject = document.getElementById('subjectNameInput').value.trim();
+            if (!subject) {
+                subject = detectSubjectFromFileAndText('', rawText);
+                document.getElementById('subjectNameInput').value = subject;
+            }
+
+            const count = parseInt(document.getElementById('quizCountSelect').value, 10) || 6;
+            const diff = document.getElementById('quizDifficultySelect').value;
+            const qFormat = document.getElementById('questionFormatSelect').value;
+            const customKisi = document.getElementById('syllabusFocusInput').value.trim();
+            const presetText = selectedFocusPresets.join(', ');
+            const focus = customKisi ? `${presetText} | Kisi-kisi: ${customKisi}` : presetText;
+            const apiKey = localStorage.getItem('belajarnyukkk_api_key');
+
+            const overlay = document.getElementById('loadingOverlay');
+            const stepText = document.getElementById('loadingStepText');
+            overlay.classList.remove('hidden');
+
+            if (!apiKey) {
+                stepText.textContent = `Mode Demo: Menyusun ${count} soal ${subject}...`;
+                await new Promise(r => setTimeout(r, 850));
+
+                appData = buildLocalFallback(rawText, subject, count, diff, focus, qFormat);
+
+                userAnswers = {};
+                saveToHistory(appData);
+                renderEntireApp();
+                overlay.classList.add('hidden');
+                showToast(`Bank soal ${subject} siap!`);
+                return;
+            }
+
+            try {
+                stepText.textContent = 'Menghubungkan ke Gemini AI...';
+                const focusNote = `Fokus latihan: "${focus}". Jika kisi-kisi menyebutkan tipe soal tertentu (PG, PG Kompleks, Benar/Salah, atau Sebab-Akibat), sesuaikan persis dengan kisi-kisi tersebut.`;
+                const formatRule = qFormat === 'MIXED'
+                    ? 'Variasikan tipe soal secara proporsional menggunakan "PG", "PG_KOMPLEKS", "BENAR_SALAH", dan "SEBAB_AKIBAT" sesuai kesesuaian indikator kisi-kisi.'
+                    : `Semua soal WAJIB bertipe "${qFormat}".`;
+
+                const prompt = `Ubah materi pelajaran "${subject}" berikut menjadi paket belajar terstruktur. Kembalikan HANYA JSON valid (tanpa markdown backticks) dengan format:
+{
+  "title": "Judul Paket Belajar (contoh: ${subject} — Latihan Terstruktur)",
+  "subtitle": "Ringkasan daftar bab dan indikator singkat dipisahkan tanda titik (•)",
+  "slides": [
+    { "heading": "Nama Bab / Subtopik", "points": ["Poin penting dengan tag <strong> pada istilah kunci"] }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "type": "PG | PG_KOMPLEKS | BENAR_SALAH | SEBAB_AKIBAT",
+      "topic": "Nama Bab Singkat",
+      "kisi": "Indikator pencapaian soal ini",
+      "level": "${diff.split(' ')[0]} ${diff.split(' ')[1] || ''}",
+      "question": "Teks soal (Untuk SEBAB_AKIBAT gunakan format PERNYATAAN: ... \\nSEBAB\\nALASAN: ...)",
+      "options": ["Untuk PG: 4 opsi; Untuk PG_KOMPLEKS: 4 pernyataan; Untuk BENAR_SALAH: ['BENAR', 'SALAH']; Untuk SEBAB_AKIBAT: 5 opsi hubungan sebab-akibat standar UTBK"],
+      "correctIndex": 0,
+      "correctIndices": [0, 2],
+      "explanation": "Pembahasan lengkap"
+    }
+  ],
+  "flashcards": [
+    { "topic": "Nama Bab", "front": "Istilah / Pertanyaan", "back": "Jawaban ringkas" }
+  ]
+}
+Aturan Penting:
+1. ${focusNote}
+2. ${formatRule}
+3. Untuk tipe "PG_KOMPLEKS", isi "correctIndices" dengan array indeks jawaban benar (minimal 2 indeks benar). Untuk tipe lainnya, isi "correctIndex" (angka 0-based).
+4. Buat TEPAT ${count} soal dengan tingkat kesulitan ${diff}, minimal 3 slide materi, dan 6 flashcards.
+
+Materi:\n\n${rawText.substring(0, 14000)}`;
+
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        generationConfig: { responseMimeType: 'application/json' }
+                    })
+                });
+
+                if (!res.ok) throw new Error('Gagal terhubung ke Gemini API. Cek API Key Anda.');
+                const data = await res.json();
+                const parsed = JSON.parse(data.candidates[0].content.parts[0].text);
+
+                appData = {
+                    id: 'ai-' + Date.now(),
+                    subject,
+                    title: parsed.title || subject,
+                    subtitle: parsed.subtitle || 'Paket Belajar AI',
+                    difficulty: diff.split(' ')[0],
+                    rawText,
+                    slides: parsed.slides || [],
+                    questions: (parsed.questions || []).map((q, i) => ({
+                        ...q,
+                        id: i + 1,
+                        type: q.type || 'PG',
+                        options: q.type === 'SEBAB_AKIBAT' && (!q.options || q.options.length < 5) ? SEBAB_AKIBAT_OPTIONS : q.options
+                    })),
+                    flashcards: parsed.flashcards || []
+                };
+
+                userAnswers = {};
+                saveToHistory(appData);
+                renderEntireApp();
+                overlay.classList.add('hidden');
+                showToast(`Bank soal ${subject} berhasil dibuat oleh Gemini AI!`);
+            } catch (err) {
+                overlay.classList.add('hidden');
+                showToast(err.message || 'Terjadi kesalahan AI');
+            }
+        }
+
+        function buildLocalFallback(text, subject, count, diff, focus, qFormat) {
+            const sentences = text.split(/[.!?\n]+/).map(s => s.trim()).filter(s => s.length > 15);
+            const lvl = diff.split(' ')[0];
+            const typesCycle = ['PG', 'PG_KOMPLEKS', 'BENAR_SALAH', 'SEBAB_AKIBAT'];
+            const questions = [];
+            const shortFocus = focus.split('|')[0].trim();
+
+            for (let i = 0; i < count; i++) {
+                const s = sentences[i % sentences.length] || `Konsep utama dalam materi ${subject}`;
+                const s2 = sentences[(i + 1) % sentences.length] || `Konsep pendukung dalam materi ${subject}`;
+                const type = qFormat === 'MIXED' ? typesCycle[i % typesCycle.length] : qFormat;
+
+                if (type === 'PG_KOMPLEKS') {
+                    questions.push({
+                        id: i + 1,
+                        type: 'PG_KOMPLEKS',
+                        topic: shortFocus || subject,
+                        kisi: `Mengidentifikasi dua konsep benar terkait ${subject}`,
+                        level: lvl,
+                        question: `[Kisi #${i + 1} • PG Kompleks] Pilihlah DUA (2) pernyataan yang sesuai dengan materi ${subject}:`,
+                        options: [s, 'Pernyataan keliru yang bertentangan dengan materi', s2, 'Konsep yang tidak dibahas di dalam teks'],
+                        correctIndices: [0, 2],
+                        explanation: 'Pernyataan 1 dan 3 sesuai dengan isi materi yang diunggah.'
+                    });
+                } else if (type === 'BENAR_SALAH') {
+                    questions.push({
+                        id: i + 1,
+                        type: 'BENAR_SALAH',
+                        topic: shortFocus || subject,
+                        kisi: `Mengevaluasi kebenaran pernyataan tentang ${subject}`,
+                        level: lvl,
+                        question: `[Kisi #${i + 1} • Benar/Salah] Tentukan apakah pernyataan berikut Benar atau Salah:\n"${s}."`,
+                        options: ['BENAR', 'SALAH'],
+                        correctIndex: 0,
+                        explanation: 'Pernyataan tersebut BENAR sesuai dengan uraian pada materi.'
+                    });
+                } else if (type === 'SEBAB_AKIBAT') {
+                    questions.push({
+                        id: i + 1,
+                        type: 'SEBAB_AKIBAT',
+                        topic: shortFocus || subject,
+                        kisi: `Menganalisis hubungan sebab-akibat konsep pada ${subject}`,
+                        level: lvl,
+                        question: `[Kisi #${i + 1} • Sebab-Akibat]\nPERNYATAAN: ${s}.\nSEBAB\nALASAN: ${s2}.`,
+                        options: SEBAB_AKIBAT_OPTIONS,
+                        correctIndex: 1,
+                        explanation: 'Kedua pernyataan benar berdasarkan teks, namun berdiri sebagai dua fakta terpisah.'
+                    });
+                } else {
+                    questions.push({
+                        id: i + 1,
+                        type: 'PG',
+                        topic: shortFocus || subject,
+                        kisi: `Memahami konsep: ${s.slice(0, 50)}...`,
+                        level: lvl,
+                        question: `[Kisi #${i + 1} • PG] Pernyataan manakah yang paling tepat mengenai ${subject}?`,
+                        options: [s, 'Pernyataan tidak sesuai konteks materi', 'Konsep tidak dibahas dalam teks', 'Semua opsi salah'],
+                        correctIndex: 0,
+                        explanation: 'Diambil langsung dari kalimat kunci materi.'
+                    });
+                }
+            }
+            return {
+                id: 'demo-' + Date.now(),
+                subject,
+                title: `${subject} — ${shortFocus}`,
+                subtitle: `${count} Kisi Indikator • ${diff}`,
+                difficulty: lvl,
+                rawText: text,
+                slides: [{ heading: `Intisari ${subject}`, points: sentences.slice(0, 6).map(s => `<strong>Poin:</strong> ${s}.`) }],
+                questions,
+                flashcards: sentences.slice(0, 6).map((s, i) => ({ topic: subject, front: `Konsep #${i + 1}`, back: s }))
+            };
+        }
+
+        // ==========================================
+        // PENGATURAN API KEY & RIWAYAT
+        // ==========================================
+        function openSettingsModal() {
+            document.getElementById('apiKeyInput').value = localStorage.getItem('belajarnyukkk_api_key') || '';
+            document.getElementById('settingsModal').classList.remove('hidden');
+        }
+        function closeSettingsModal() {
+            document.getElementById('settingsModal').classList.add('hidden');
+        }
+        function saveApiKey() {
+            const k = document.getElementById('apiKeyInput').value.trim();
+            if (k) localStorage.setItem('belajarnyukkk_api_key', k);
+            checkSavedApiKey();
+            closeSettingsModal();
+            showToast('API Key disimpan');
+        }
+        function clearApiKey() {
+            localStorage.removeItem('belajarnyukkk_api_key');
+            document.getElementById('apiKeyInput').value = '';
+            checkSavedApiKey();
+            showToast('API Key dihapus');
+        }
+        function checkSavedApiKey() {
+            const k = localStorage.getItem('belajarnyukkk_api_key');
+            const avatar = document.getElementById('apiStatusAvatar');
+            const hint = document.getElementById('inputApiHint');
+            if (k && k.length > 10) {
+                avatar.className = 'w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shadow-xs';
+                avatar.textContent = 'ON';
+                hint.textContent = 'Gemini AI Aktif (Siap mengolah file asli)';
+            } else {
+                avatar.className = 'w-8 h-8 rounded-xl bg-amber-500 text-white font-bold text-xs flex items-center justify-center shadow-xs';
+                avatar.textContent = 'AI';
+                hint.textContent = 'Atur Gemini API Key (Saat ini: Mode Demo)';
+            }
+        }
+
+        function loadSavedHistory() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('belajarnyukkk_history'));
+                if (Array.isArray(saved) && saved.length) {
+                    historyItems = saved.filter(item => item.id !== 'bio-xi-1');
+                }
+            } catch (e) {}
+        }
+        function saveToHistory(item) {
+            historyItems = [item, ...historyItems.filter(h => h.id !== item.id)].slice(0, 8);
+            localStorage.setItem('belajarnyukkk_history', JSON.stringify(historyItems));
+            renderHistoryList();
+        }
+        function renderHistoryList() {
+            const emptyHtml = `<p class="text-xs text-slate-400 col-span-2">Belum ada riwayat paket belajar. Unggah file pertamamu untuk memulai!</p>`;
+            const listHtml = historyItems.length
+                ? historyItems.map(h => `
+                    <div onclick="loadHistory('${h.id}')" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 hover:border-emerald-500 cursor-pointer flex items-center justify-between">
+                        <div class="min-w-0 pr-2">
+                            <p class="text-xs font-bold truncate">${h.title}</p>
+                            <p class="text-[11px] text-slate-400">${h.questions.length} Soal</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                    </div>
+                `).join('')
+                : emptyHtml;
+
+            document.getElementById('historyList').innerHTML = listHtml;
+
+            const welcomeWrapper = document.getElementById('welcomeHistoryWrapper');
+            const welcomeList = document.getElementById('welcomeHistoryList');
+            if (welcomeWrapper && welcomeList) {
+                if (historyItems.length) {
+                    welcomeWrapper.classList.remove('hidden');
+                    welcomeList.innerHTML = listHtml;
+                } else {
+                    welcomeWrapper.classList.add('hidden');
+                }
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+        function loadHistory(id) {
+            const found = historyItems.find(h => h.id === id);
+            if (found) {
+                appData = JSON.parse(JSON.stringify(found));
+                userAnswers = {};
+                renderEntireApp();
+                showToast(`Memuat: ${appData.title}`);
+            }
+        }
+
+        // ==========================================
+        // PEMUTAR MUSIK BREAKBEAT
+        // ==========================================
+        let audioCtx = null;
+        let isPlayingMusic = false;
+        let beatTimer = null;
+        let beatStep = 0;
+
+        function toggleBreakbeat() {
+            const vis = document.getElementById('musicVisualizer');
+            const icon = document.getElementById('musicIcon');
+            if (!isPlay
